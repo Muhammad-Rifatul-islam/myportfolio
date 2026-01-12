@@ -36,17 +36,19 @@
 
 
     <title>
-      Muhammad Rifatul Islam - Flutter Developer | Mobile App Developer
+      Muhammad Rifatul Islam - Flutter Developer | Mobile App Developer | Frontend
+      Developer
     </title>
-    <link rel="icon" type="image/png" sizes="32x32" href="images/rifat-edit.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="files/profileImage.png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <style>
-      /* Root colors */
+      /* Root colors for Light and Dark modes */
       :root {
+        /* Dark Mode (Default) */
         --bg-primary: #0a0e27;
         --bg-secondary: #151932;
         --bg-tertiary: #1e2140;
@@ -56,7 +58,25 @@
         --accent-secondary: #f06292;
         --code-green: #7ee787;
         --code-blue: #79c0ff;
+        --border-color: rgba(100, 255, 218, 0.2);
+        --shadow-color: rgba(100, 255, 218, 0.2);
       }
+
+      [data-theme="light"] {
+        /* Light Mode */
+        --bg-primary: #f8fafc;
+        --bg-secondary: #ffffff;
+        --bg-tertiary: #f1f5f9;
+        --text-primary: #1e293b;
+        --text-secondary: #64748b;
+        --accent-primary: #3b82f6;
+        --accent-secondary: #ec4899;
+        --code-green: #059669;
+        --code-blue: #2563eb;
+        --border-color: rgba(59, 130, 246, 0.2);
+        --shadow-color: rgba(59, 130, 246, 0.1);
+      }
+
       /* Base */
       html,
       body {
@@ -68,7 +88,60 @@
         color: var(--text-primary);
         line-height: 1.6;
         overflow-x: hidden;
+        transition: background-color 0.3s ease, color 0.3s ease;
       }
+      
+      /* Theme transition for all elements */
+      * {
+        transition: background-color 0.3s ease, 
+                   color 0.3s ease, 
+                   border-color 0.3s ease,
+                   box-shadow 0.3s ease;
+      }
+      
+      /* Theme Toggle Button */
+      .theme-toggle {
+        background: var(--bg-tertiary);
+        border: 2px solid var(--accent-primary);
+        color: var(--text-primary);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.25rem;
+        margin-left: 1rem;
+        transition: all 0.3s ease;
+      }
+      
+      .theme-toggle:hover {
+        transform: rotate(15deg);
+        background: var(--accent-primary);
+        color: var(--bg-primary);
+      }
+      
+      .theme-toggle i {
+        transition: transform 0.3s ease;
+      }
+      
+      [data-theme="light"] .theme-toggle i.fa-moon {
+        display: none;
+      }
+      
+      [data-theme="light"] .theme-toggle i.fa-sun {
+        display: block;
+      }
+      
+      [data-theme="dark"] .theme-toggle i.fa-sun {
+        display: none;
+      }
+      
+      [data-theme="dark"] .theme-toggle i.fa-moon {
+        display: block;
+      }
+
       /* Cursor */
       .cursor,
       .cursor-follower {
@@ -88,10 +161,20 @@
       .cursor-follower {
         width: 40px;
         height: 40px;
-        background: rgba(100, 255, 218, 0.1);
+        background: rgba(var(--accent-primary-rgb), 0.1);
         transition: all 0.25s ease;
         z-index: 9998;
       }
+      
+      /* Update CSS variables for accent colors */
+      [data-theme="dark"] {
+        --accent-primary-rgb: 100, 255, 218;
+      }
+      
+      [data-theme="light"] {
+        --accent-primary-rgb: 59, 130, 246;
+      }
+
       /* Gradient text */
       .gradient-text {
         background: linear-gradient(270deg, #b6e5f2, #7daeeb, #7dcceb);
@@ -206,6 +289,7 @@
       .mobile-menu {
         transform: translateX(-100%);
         transition: transform 0.3s ease-in-out;
+        background: var(--bg-secondary);
       }
       .mobile-menu.active {
         transform: translateX(0);
@@ -333,10 +417,16 @@
       /* Project card hover effect */
       .project-card {
         overflow: hidden;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
       }
 
       .project-card img {
         transition: transform 0.5s ease;
+      }
+
+      .project-card:hover {
+        box-shadow: 0 10px 30px var(--shadow-color);
       }
 
       .project-card:hover img {
@@ -346,6 +436,7 @@
       /* Skill item animation */
       .skill-item {
         transition: transform 0.3s ease;
+        background: var(--bg-tertiary);
       }
 
       .skill-item:hover {
@@ -355,15 +446,17 @@
       /* Contact item animation */
       .contact-item {
         transition: transform 0.3s ease, background-color 0.3s ease;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
       }
 
       .contact-item:hover {
         transform: translateY(-5px);
+        background: var(--bg-tertiary);
       }
 
       .circle {
         background: plum;
-       
         border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
         overflow: hidden;
         animation: morph 10s linear infinite;
@@ -385,17 +478,65 @@
           border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%;
         }
       }
+      
+      /* Header styling for theme */
+      header {
+        background: rgba(var(--bg-primary-rgb), 0.9) !important;
+        backdrop-filter: blur(10px);
+      }
+      
+      [data-theme="dark"] {
+        --bg-primary-rgb: 10, 14, 39;
+      }
+      
+      [data-theme="light"] {
+        --bg-primary-rgb: 248, 250, 252;
+      }
+      
+      /* Button styling */
+      .resume-btn {
+        border: 2px solid var(--accent-primary);
+        background: transparent;
+        color: var(--accent-primary);
+      }
+      
+      .resume-btn:hover {
+        background: var(--accent-primary);
+        color: var(--bg-primary);
+      }
+      
+      /* Skill badges */
+      .skill-badge {
+        background: var(--code-blue);
+        color: var(--bg-primary);
+      }
+      
+      /* Social icons */
+      .social-icon {
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+      }
+      
+      .social-icon:hover {
+        background: var(--accent-primary);
+        color: var(--bg-primary);
+      }
+      
+      /* Footer */
+      footer {
+        background: var(--bg-secondary);
+      }
 
       /* Utilities used inline in markup preserved in style for minify */
     </style>
   </head>
 
-  <body class="bg-[#0a0e27] text-[#e6e6e6] overflow-x-hidden">
+  <body class="overflow-x-hidden">
     <!-- Loading Screen -->
     <div id="loader" aria-hidden="true">
       <div class="text-center">
-        <div class="text-2xl text-[#64ffda] mb-4">Initializing...</div>
-        <div class="w-48 h-1 bg-[#1e2140] rounded overflow-hidden">
+        <div class="text-2xl text-[var(--accent-primary)] mb-4">Initializing...</div>
+        <div class="w-48 h-1 bg-[var(--bg-tertiary)] rounded overflow-hidden">
           <div class="loader-progress h-full"></div>
         </div>
       </div>
@@ -408,80 +549,95 @@
     <!-- Header -->
     <header
       id="header"
-      class="fixed top-0 w-full bg-[rgba(10,14,39,0.9)] backdrop-blur-md z-40 transition-all duration-300"
+      class="fixed top-0 w-full backdrop-blur-md z-40 transition-all duration-300"
     >
       <nav
         class="flex justify-between items-center py-4 px-5 md:px-10 lg:px-20 max-w-7xl mx-auto"
       >
         <a
           href="#"
-          class="text-2xl font-bold text-[#64ffda] no-underline relative overflow-hidden"
+          class="text-2xl font-bold text-[var(--accent-primary)] no-underline relative overflow-hidden"
           >&lt;/Rifat&gt;<span
-            class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#64ffda] transition-all duration-300"
+            class="absolute bottom-0 left-0 w-0 h-0.5 bg-[var(--accent-primary)] transition-all duration-300"
           ></span
         ></a>
+        
         <!-- Desktop Navigation -->
-        <ul class="hidden md:flex list-none">
-          <li class="ml-8">
-            <a
-              href="#home"
-              class="nav-link text-[#e6e6e6] no-underline transition-colors duration-300 hover:text-[#64ffda]"
-              >Home</a
-            >
-          </li>
-          <li class="ml-8">
-            <a
-              href="#about"
-              class="nav-link text-[#e6e6e6] no-underline transition-colors duration-300 hover:text-[#64ffda]"
-              >About</a
-            >
-          </li>
-          <li class="ml-8">
-            <a
-              href="#projects"
-              class="nav-link text-[#e6e6e6] no-underline transition-colors duration-300 hover:text-[#64ffda]"
-              >Projects</a
-            >
-          </li>
-          <li class="ml-8">
-            <a
-              href="#skills"
-              class="nav-link text-[#e6e6e6] no-underline transition-colors duration-300 hover:text-[#64ffda]"
-              >Skills</a
-            >
-          </li>
-          <li class="ml-8">
-            <a
-              href="#contact"
-              class="nav-link text-[#e6e6e6] no-underline transition-colors duration-300 hover:text-[#64ffda]"
-              >Contact</a
-            >
-          </li>
-        </ul>
-        <!-- Mobile Menu Toggle -->
-        <button
-          id="menuToggle"
-          class="bg-transparent border-none text-[#e6e6e6] text-2xl cursor-pointer md:hidden"
-        >
-          <i class="fas fa-bars"></i>
-        </button>
+        <div class="flex items-center">
+          <ul class="hidden md:flex list-none">
+            <li class="ml-8">
+              <a
+                href="#home"
+                class="nav-link text-[var(--text-primary)] no-underline transition-colors duration-300 hover:text-[var(--accent-primary)]"
+                >Home</a
+              >
+            </li>
+            <li class="ml-8">
+              <a
+                href="#about"
+                class="nav-link text-[var(--text-primary)] no-underline transition-colors duration-300 hover:text-[var(--accent-primary)]"
+                >About</a
+              >
+            </li>
+            <li class="ml-8">
+              <a
+                href="#projects"
+                class="nav-link text-[var(--text-primary)] no-underline transition-colors duration-300 hover:text-[var(--accent-primary)]"
+                >Projects</a
+              >
+            </li>
+            <li class="ml-8">
+              <a
+                href="#skills"
+                class="nav-link text-[var(--text-primary)] no-underline transition-colors duration-300 hover:text-[var(--accent-primary)]"
+                >Skills</a
+              >
+            </li>
+            <li class="ml-8">
+              <a
+                href="#contact"
+                class="nav-link text-[var(--text-primary)] no-underline transition-colors duration-300 hover:text-[var(--accent-primary)]"
+                >Contact</a
+              >
+            </li>
+          </ul>
+          
+          <!-- Theme Toggle Button -->
+          <button
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Toggle theme"
+            title="Toggle light/dark mode"
+          >
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+          </button>
+          
+          <!-- Mobile Menu Toggle -->
+          <button
+            id="menuToggle"
+            class="bg-transparent border-none text-[var(--text-primary)] text-2xl cursor-pointer md:hidden ml-4"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
       </nav>
     </header>
 
     <!-- Mobile Navigation Menu -->
     <div
       id="mobileMenu"
-      class="mobile-menu fixed top-0 left-0 w-64 h-full bg-[#151932] z-50 md:hidden"
+      class="mobile-menu fixed top-0 left-0 w-64 h-full z-50 md:hidden"
       aria-hidden="true"
     >
       <div class="p-4">
         <div class="flex justify-between items-center mb-8">
-          <a href="#" class="text-2xl font-bold text-[#64ffda] no-underline"
+          <a href="#" class="text-2xl font-bold text-[var(--accent-primary)] no-underline"
             >&lt;/Rifatul&gt;</a
           >
           <button
             id="closeMenu"
-            class="bg-transparent border-none text-[#e6e6e6] text-2xl cursor-pointer"
+            class="bg-transparent border-none text-[var(--text-primary)] text-2xl cursor-pointer"
           >
             <i class="fas fa-times"></i>
           </button>
@@ -490,37 +646,45 @@
           <li class="mb-6">
             <a
               href="#home"
-              class="text-[#e6e6e6] no-underline text-lg transition-colors duration-300 hover:text-[#64ffda] block"
+              class="text-[var(--text-primary)] no-underline text-lg transition-colors duration-300 hover:text-[var(--accent-primary)] block"
               ><i class="fas fa-home mr-3"></i> Home</a
             >
           </li>
           <li class="mb-6">
             <a
               href="#about"
-              class="text-[#e6e6e6] no-underline text-lg transition-colors duration-300 hover:text-[#64ffda] block"
+              class="text-[var(--text-primary)] no-underline text-lg transition-colors duration-300 hover:text-[var(--accent-primary)] block"
               ><i class="fas fa-user mr-3"></i> About</a
             >
           </li>
           <li class="mb-6">
             <a
               href="#projects"
-              class="text-[#e6e6e6] no-underline text-lg transition-colors duration-300 hover:text-[#64ffda] block"
+              class="text-[var(--text-primary)] no-underline text-lg transition-colors duration-300 hover:text-[var(--accent-primary)] block"
               ><i class="fas fa-briefcase mr-3"></i> Projects</a
             >
           </li>
           <li class="mb-6">
             <a
               href="#skills"
-              class="text-[#e6e6e6] no-underline text-lg transition-colors duration-300 hover:text-[#64ffda] block"
+              class="text-[var(--text-primary)] no-underline text-lg transition-colors duration-300 hover:text-[var(--accent-primary)] block"
               ><i class="fas fa-cogs mr-3"></i> Skills</a
             >
           </li>
           <li class="mb-6">
             <a
               href="#contact"
-              class="text-[#e6e6e6] no-underline text-lg transition-colors duration-300 hover:text-[#64ffda] block"
+              class="text-[var(--text-primary)] no-underline text-lg transition-colors duration-300 hover:text-[var(--accent-primary)] block"
               ><i class="fas fa-envelope mr-3"></i> Contact</a
             >
+          </li>
+          <li class="mb-6">
+            <button
+              id="mobileThemeToggle"
+              class="text-[var(--text-primary)] no-underline text-lg transition-colors duration-300 hover:text-[var(--accent-primary)] block w-full text-left"
+            >
+              <i class="fas fa-moon mr-3"></i> Toggle Theme
+            </button>
           </li>
         </ul>
       </div>
@@ -549,7 +713,7 @@
         >
           Muhammad Rifatul Islam
         </h1>
-        <div class="text-2xl md:text-3xl mb-8 text-[#7ee787]">
+        <div class="text-2xl md:text-3xl mb-8 text-[var(--code-green)]">
           <span id="typingText"></span
           ><span class="typing-cursor" aria-hidden="true"></span>
         </div>
@@ -557,7 +721,7 @@
           <a
             href="files/Muhammad_Rifatul_Islam_CV.pdf"
             target="_blank"
-            class="px-4 md:px-6 py-2 md:py-3 border-2 border-[#64ffda] bg-transparent text-[#64ffda] no-underline rounded text-base md:text-lg transition-all duration-300 hover:bg-[#64ffda] hover:text-[#0a0e27]"
+            class="px-4 md:px-6 py-2 md:py-3 rounded text-base md:text-lg transition-all duration-300 resume-btn"
             >View Resume</a
           >
         </div>
@@ -567,33 +731,27 @@
     <!-- About Section -->
     <section id="about" class="py-10 px-5 md:px-10 lg:px-20 max-w-7xl mx-auto">
       <h2
-        class="text-4xl mb-8 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[#64ffda] scroll-fade-in"
+        class="text-4xl mb-8 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[var(--accent-primary)] scroll-fade-in"
       >
         About Me
       </h2>
 
-      <!-- <div class="w-full flex justify-center items-center">
-          <div class="circle w-60 h-60">
-            <img src="images/rifat.jpg" alt="" />
-          </div>
-        </div> -->
-
       <div class="flex flex-col w-full items-center justify-center scroll-scale">
         <a href="images/rifat-edit.png" target="_blank">
-          <div class="relative w-96 p-5  ">
+          <div class="relative w-96 p-5">
             <img
-              src="images/profile.jpg"
+              src="files/profileImage.png"
               alt="Muhammad Rifatul Islam"
               class="w-full h-auto object-cover circle"
             />
           </div>
         </a>
-        <div class="text-center space-y-2 md:space-y-3 my-3 ">
-          <h3 class="text-3xl text-[#64ffda]">Muhammad Rifatul Islam</h3>
-          <p class="text-xl text-[#79c0ff]">
+        <div class="text-center space-y-2 md:space-y-3 my-3">
+          <h3 class="text-3xl text-[var(--accent-primary)]">Muhammad Rifatul Islam</h3>
+          <p class="text-xl text-[var(--code-blue)]">
             Mobile App Developer
           </p>
-          <p class="text-xl text-[#f06292]">
+          <p class="text-xl text-[var(--accent-secondary)]">
             <i class="fa-solid fa-location-dot"></i> Dhaka,Bangladesh
           </p>
         </div>
@@ -602,13 +760,13 @@
         I'm a Mobile App Developer with 2.5 years of experience
         in Flutter. I enjoy building fast, responsive, and
          visually appealing applications that perform flawlessly 
-         across multiple devices. I’m passionate about writing clean,
+         across multiple devices. I'm passionate about writing clean,
           maintainable code and staying up to date with the latest technologies.
            My focus is on creating user-centric products that balance performance,
             design, and scalability, delivering seamless cross-platform experiences.
       </p>
       <div class="scroll-fade-in">
-        <h4 class="mt-8 font-semibold text-xl text-white">
+        <h4 class="mt-8 font-semibold text-xl">
           Skills & Expertise:
         </h4>
         <div class="emoji-list space-y-2 text-base stagger-animation">
@@ -618,51 +776,32 @@
 <p>🧠 Solid understanding of state management (GetX, Provider, BLoC)</p>
 <p>🏗️ Knowledge of MVC & Clean Architecture patterns</p>
 <p>📦 Experienced in app publishing & long-term maintenance (Play Store & App Store)</p>
-
-    
-         
         </div>
       </div>
 
       <div class="mt-16">
         <h3
-          class="scroll-fade-in text-2xl mb-10 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[#64ffda]"
+          class="scroll-fade-in text-2xl mb-10 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[var(--accent-primary)]"
         >
           Work Experience
         </h3>
 
         <div
-          class="relative border-l border-[#64ffda]/40 pl-8 space-y-12 scroll-fade-in"
+          class="relative border-l border-[var(--accent-primary)]/40 pl-8 space-y-12 scroll-fade-in"
         >
-          <!-- Item 1
-          <div class="relative">
-            <span
-              class="scroll-fade-in absolute -left-[41px] top-2 w-4 h-4 bg-[#64ffda] rounded-full"
-            ></span>
-            <div class="ml-2 scroll-fade-in">
-              <p class="text-xl font-medium text-[#64ffda]">
-                company name 
-              </p>
-              <p class="text-base text-gray-300">
-                Flutter
-              </p>
-              <p class="text-sm text-gray-400">0 Years</p>
-            </div>
-          </div> -->
-
           <!-- Item 1 -->
           <div class="relative">
             <span
-              class="scroll-fade-in absolute -left-[42px] top-2 w-4 h-4 bg-[#64ffda] rounded-full"
+              class="scroll-fade-in absolute -left-[42px] top-2 w-4 h-4 bg-[var(--accent-primary)] rounded-full"
             ></span>
             <div class="ml-2 scroll-fade-in">
-              <p class="text-xl font-medium text-[#64ffda]">
+              <p class="text-xl font-medium text-[var(--accent-primary)]">
                Tappware Solutions Limited
               </p>
-              <p class="text-base text-gray-300">
+              <p class="text-base text-[var(--text-secondary)]">
                 Mobile App Developer (Flutter)
               </p>
-              <p class="text-sm text-gray-400">Oct 2022 – Present</p>
+              <p class="text-sm text-[var(--text-secondary)]">Oct 2022 – Present</p>
             </div>
           </div>
         </div>
@@ -670,7 +809,7 @@
 
       <div class="mt-16">
         <h3
-          class="scroll-fade-in text-2xl mb-10 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[#64ffda]"
+          class="scroll-fade-in text-2xl mb-10 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[var(--accent-primary)]"
         >
           Education
         </h3>
@@ -678,16 +817,15 @@
         <div class="relative pl-8 space-y-12 scroll-fade-in">
           <div class="relative">
             <span
-              class="scroll-fade-in absolute -left-[41px] top-2 w-4 h-4 bg-[#64ffda] rounded-full"
+              class="scroll-fade-in absolute -left-[41px] top-2 w-4 h-4 bg-[var(--accent-primary)] rounded-full"
             ></span>
             <div class="ml-2 scroll-fade-in">
-              <p class="text-xl font-medium text-[#64ffda]">
+              <p class="text-xl font-medium text-[var(--accent-primary)]">
                 Daffodil Institute of IT
               </p>
-              <p class="text-base text-gray-300">
+              <p class="text-base text-[var(--text-secondary)]">
                 B.sc — Computer Science Engineering (CSE)
               </p>
-              <!-- <p class="text-sm text-gray-400">2017 – 2021</p> -->
             </div>
           </div>
         </div>
@@ -700,57 +838,70 @@
       class="py-10 px-5 md:px-10 lg:px-20 max-w-7xl mx-auto"
     >
       <h2
-        class="text-4xl mb-8 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[#64ffda] scroll-fade-in"
+        class="text-4xl mb-8 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[var(--accent-primary)] scroll-fade-in"
       >
         Projects
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-        <!-- Project cards (kept content identical) -->
+        <!-- Project cards -->
         <div
-          class="bg-[#151932] rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 hover:shadow-lg hover:shadow-[rgba(100,255,218,0.2)] project-card scroll-scale"
+          class="rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 project-card scroll-scale"
         >
           <div class="h-60 overflow-hidden">
             <img
-             
-                src="icons/dnothi.png"
+              src="icons/dnothi.png"
               alt="D-Nothi"
               class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
             />
           </div>
           <div class="p-6">
-            <h3 class="text-xl mb-2 text-[#64ffda]">D-Nothi</h3>
-            <p class="text-[#a0a0a0]">
+            <h3 class="text-xl mb-2 text-[var(--accent-primary)]">D-Nothi</h3>
+            <p class="text-[var(--text-secondary)]">
+              <h2 class="text- mb-2 text-[var(--accent-secondary)]">Major Client - Aspire to Innovative (a2i) </h2>
+             
              Digital Nothi (D-Nothi) app allows BD government officers to access citizen applications
               and office documents for decisions and further actions.Its driving towards paperless office for Digital Bangladesh
             </p>
             <div class="flex flex-wrap gap-3 my-5">
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >Flutter</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >Dart</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >GetX</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >Push Notification</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >Rest API</span
+              >
+               <span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >Http</span
+              >
+                <span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >Shared Preference</span
+              >
+               <span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >Firebase</span
               >
             </div>
             <div class="grid grid-cols-2 gap-4 p-1 pt-1">
               <a
                 href="https://play.google.com/store/apps/details?id=com.tappware.enothipro&hl=en"
                 target="_blank"
-                class="text-[#64ffda] no-underline flex items-center gap-2"
+                class="text-[var(--accent-primary)] no-underline flex items-center gap-2"
                 ><img
                   src="images/play-store.png"
                   class="transition-transform duration-300 hover:scale-110"
@@ -758,7 +909,7 @@
               <a
                 href="https://apps.apple.com/us/app/d-nothi/id1574562806"
                 target="_blank"
-                class="text-[#64ffda] no-underline flex items-center gap-2 transition-colors duration-300 hover:text-[#f06292]"
+                class="text-[var(--accent-primary)] no-underline flex items-center gap-2 transition-colors duration-300 hover:text-[var(--accent-secondary)]"
                 ><img
                   src="images/app-store.png"
                   class="transition-transform duration-300 hover:scale-110"
@@ -767,9 +918,9 @@
           </div>
         </div>
 
-      
+        <!-- Other project cards (similar updates) -->
         <div
-          class="bg-[#151932] rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 hover:shadow-lg hover:shadow-[rgba(100,255,218,0.2)] project-card scroll-scale"
+          class="rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 project-card scroll-scale"
         >
           <div class="h-60 overflow-hidden">
             <img
@@ -779,373 +930,150 @@
             />
           </div>
           <div class="p-6">
-            <h3 class="text-xl mb-2 text-[#64ffda]">SEIP TMS</h3>
-            <p class="text-[#a0a0a0]">
+            <h3 class="text-xl mb-2 text-[var(--accent-primary)]">SEIP TMS</h3>
+            <h2 class="text- mb-2 text-[var(--accent-secondary)]">Major Client - SEIP Project, Finance Division, Ministry of Finance</h2>
+             
+            <p class="text-[var(--text-secondary)]">
              Training Management System (TMS)
             </p>
             <div class="flex flex-wrap gap-3 my-5">
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Flutter</span
+              <span class="skill-badge px-3 py-1 rounded-full text-sm">Flutter</span>
+              <span class="skill-badge px-3 py-1 rounded-full text-sm">Dart</span>
+              <span class="skill-badge px-3 py-1 rounded-full text-sm">GetX</span>
+              <span class="skill-badge px-3 py-1 rounded-full text-sm">Rest API</span>
+                <span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >http</span
               >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Dart</span
-              >
-              
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >GetX</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Rest API</span
+                 <span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >Shared preference</span
               >
             </div>
             <div class="grid grid-cols-2 gap-4 p-1 pt-1">
-              <a
-                href="https://play.google.com/store/apps/details?id=tappware.com.tms&hl=en"
-                target="_blank"
-                ><img
-                  src="images/play-store.png"
-                  class="transition-transform duration-300 hover:scale-110"
-              /></a>
-              <a
-                href="https://apps.apple.com/us/app/seip-tms/id6449696602"
-                target="_blank"
-                ><img
-                  src="images/app-store.png"
-                  class="transition-transform duration-300 hover:scale-110"
-              /></a>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="bg-[#151932] rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 hover:shadow-lg hover:shadow-[rgba(100,255,218,0.2)] project-card scroll-scale"
-        >
-          <div class="h-60 overflow-hidden">
-            <img
-              src="images/bluebee-care.jpg"
-              alt="Bluebee Care"
-              class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-110"
-            />
-          </div>
-          <div class="p-6">
-            <h3 class="text-xl mb-2 text-[#64ffda]">Bluebee Care</h3>
-            <p class="text-[#a0a0a0]">
-              Job booking app for healthcare workers offering instant payments,
-              flexible shifts, and real-time alerts.
-            </p>
-            <div class="flex flex-wrap gap-3 my-5">
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Flutter</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Graphql</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Firebase</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Codemagic</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Payment Gateway</span
-              >
-            </div>
-            <div class="grid grid-cols-2 gap-4 p-1 pt-1">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.bluebeecare.app"
-                target="_blank"
-                ><img
-                  src="images/play-store.png"
-                  class="transition-transform duration-300 hover:scale-110"
-              /></a>
-              <a
-                href="https://apps.apple.com/cd/app/bluebee-care/id1644848151"
-                target="_blank"
-                ><img
-                  src="images/app-store.png"
-                  class="transition-transform duration-300 hover:scale-110"
-              /></a>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="bg-[#151932] rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 hover:shadow-lg hover:shadow-[rgba(100,255,218,0.2)] project-card scroll-scale"
-        >
-          <div class="h-60 overflow-hidden">
-            <img
-              src="images/lokl-rider.jpg"
-              alt="LOKL Rider"
-              class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-110"
-            />
-          </div>
-          <div class="p-6">
-            <h3 class="text-xl mb-2 text-[#64ffda]">LOKL Rider</h3>
-            <p class="text-[#a0a0a0]">
-              Rider-focused delivery app enabling flexible shifts, real-time
-              tracking, and efficient delivery management.
-            </p>
-            <div class="flex flex-wrap gap-3 my-5">
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Flutter</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Graphql</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >CI/CD</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Google Maps</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Location Tracking</span
-              >
-            </div>
-            <div class="grid grid-cols-2 gap-4 p-1 pt-1">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.loklrider.app"
-                target="_blank"
-                ><img
-                  src="images/play-store.png"
-                  class="transition-transform duration-300 hover:scale-110"
-              /></a>
-              <a
-                href="https://apps.apple.com/us/app/lokl-rider/id1592667069?platform=iphone"
-                target="_blank"
-                ><img
-                  src="images/app-store.png"
-                  class="transition-transform duration-300 hover:scale-110"
-              /></a>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="bg-[#151932] rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 hover:shadow-lg hover:shadow-[rgba(100,255,218,0.2)] project-card scroll-scale"
-        >
-          <div class="h-60 overflow-hidden">
-            <img
-              src="images/my-clinicos.jpg"
-              alt="My ClinicOS"
-              class="w-full h-full object-cover object-right transition-transform duration-300 hover:scale-110"
-            />
-          </div>
-          <div class="p-6">
-            <h3 class="text-xl mb-2 text-[#64ffda]">My ClinicOS - Web</h3>
-            <p class="text-[#a0a0a0]">
-              AI-driven web app streamlining clinic communication, appointment
-              management, and patient engagement.
-            </p>
-            <div class="flex flex-wrap gap-3 my-5">
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >NextJS</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Dashboard</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Tailwind Css</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >AI Analytics</span
-              >
-            </div>
-            <div class="grid grid-cols-1 gap-4 pt-1">
-              <a
-                href="https://myclinicos.com/"
-                target="_blank"
-                class="text-[#64ffda] w-full no-underline flex items-center gap-2 transition-colors duration-300 hover:text-[#f06292]"
-              >
-                <button
-                  class="w-full border border-gray-400 flex justify-center gap-3 p-2.5 items-center bg-black/35 text-white px-5 rounded-lg shadow-md transition-transform duration-300 hover:scale-110"
-                >
-                  <i class="fas fa-external-link-alt text-sm"></i
-                  ><span class="font-semibold uppercase tracking-wide text-sm"
-                    >Visit Site</span
-                  >
-                </button>
+              <a href="https://play.google.com/store/apps/details?id=tappware.com.tms&hl=en" target="_blank">
+                <img src="images/play-store.png" class="transition-transform duration-300 hover:scale-110"/>
+              </a>
+              <a href="https://apps.apple.com/us/app/seip-tms/id6449696602" target="_blank">
+                <img src="images/app-store.png" class="transition-transform duration-300 hover:scale-110"/>
               </a>
             </div>
           </div>
         </div>
 
-        <div
-          class="bg-[#151932] rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 hover:shadow-lg hover:shadow-[rgba(100,255,218,0.2)] project-card scroll-scale"
-        >
-          <div class="h-60 overflow-hidden">
-            <img
-              src="images/arokiya.jpg"
-              alt="Arokiya"
-              class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-110"
-            />
-          </div>
-          <div class="p-6">
-            <h3 class="text-xl mb-2 text-[#64ffda]">Arokiya</h3>
-            <p class="text-[#a0a0a0]">
-              UK-based supermarket app offering 20,000+ daily essentials with
-              seamless shopping and fast delivery.
-            </p>
-            <div class="flex flex-wrap gap-3 my-5">
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Flutter</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Deep Linking</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Firebase</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Payment Gateway</span
-              >
-            </div>
-            <div class="grid grid-cols-2 gap-4 p-1 pt-1">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.arokiya.android.app&hl=en"
-                target="_blank"
-                ><img
-                  src="images/play-store.png"
-                  class="transition-transform duration-300 hover:scale-110"
-              /></a>
-              <a
-                href="https://apps.apple.com/us/app/arokiya/id1529398160"
-                target="_blank"
-                ><img
-                  src="images/app-store.png"
-                  class="transition-transform duration-300 hover:scale-110"
-              /></a>
-            </div>
-          </div>
-        </div>
+        <!-- Add similar updates to other project cards... -->
+
       </div>
     </section>
 
-    <section
+     <section
       id="open_source_projects"
       class="py-10 px-5 md:px-10 lg:px-20 max-w-7xl mx-auto"
     >
       <h2
-        class="text-4xl mb-12 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[#64ffda] scroll-fade-in"
+        class="text-4xl mb-12 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[var(--accent-primary)] scroll-fade-in"
       >
         Open Source Projects
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <div
-          class="bg-[#151932] rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 hover:shadow-lg hover:shadow-[rgba(100,255,218,0.2)] project-card scroll-scale"
+          class="rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 project-card scroll-scale"
         >
           <div class="h-60 overflow-hidden">
             <img
-              src="images/ai_exam_evaluator.jpeg"
-              alt="AI Exam Evaluator"
+              src="https://i.postimg.cc/hGyqHX4w/ezgif-com.gif"
+              alt="Butterfly Alert Dialog"
               class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-110"
             />
           </div>
           <div class="p-6">
-            <h3 class="text-xl mb-2 text-[#64ffda]">AI Exam Evaluator</h3>
-            <p class="text-[#a0a0a0]">
-              AI-powered Flutter app for grading answer sheets from photos using
-              n8n and Gemini AI backend.
+            <h3 class="text-xl mb-2 text-[var(--accent-primary)]">Butterfly Alert Dialog</h3>
+            <p class="text-[var(--text-secondary)]">
+              ButterflyAlertDialog package allows you to quickly display alert dialogs such as success, error, warning, and delete.
             </p>
             <div class="flex flex-wrap gap-3 my-5">
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >Flutter</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >N8N</span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >Dart</span
               >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Gemini AI</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >AI/ML</span
-              >
-              <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Image Processing</span
-              >
+              
             </div>
             <a
-              href="https://github.com/Dineshsowndar/ai_exam_evaluator"
+              href="https://pub.dev/packages/butterfly_dialog"
               target="_blank"
-              class="text-[#64ffda] no-underline flex items-center gap-2 px-24 md:px-20 pt-2"
+              class="text-[var(--accent-primary)] no-underline flex items-center gap-2 px-24 md:px-20 pt-2"
+              ><img
+                src="icons/pub.dev.png"
+                class="transition-transform duration-300 hover:scale-110"
+            /></a>
+            <a
+              href="https://gitlab.com/muhammad_rifatul_islam/butterfly-dialog"
+              target="_blank"
+              class="text-[var(--accent-primary)] no-underline flex items-center gap-2 px-24 md:px-20 pt-2"
               ><img
                 src="images/github.png"
                 class="transition-transform duration-300 hover:scale-110"
             /></a>
+            
           </div>
         </div>
 
         <div
-          class="bg-[#151932] h-full flex flex-col rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 hover:shadow-lg hover:shadow-[rgba(100,255,218,0.2)] project-card scroll-scale"
+          class="h-full flex flex-col rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 project-card scroll-scale"
         >
           <div class="h-60 overflow-hidden">
             <img
-              src="images/flutter_esp32_rgb_led_controller.jpeg"
-              alt="Flutter ESP32 RGB LED Controller"
+              src="images/expenseapp.png"
+              alt="  Expense Tracker App"
               class="w-full object-cover object-top transition-transform duration-300 hover:scale-110"
             />
           </div>
           <div class="p-6">
-            <h3 class="text-xl mb-2 text-[#64ffda]">
-              Flutter ESP32 RGB LED Controller
+            <h3 class="text-xl mb-2 text-[var(--accent-primary)]">
+             Expense Tracker App
             </h3>
-            <p class="text-[#a0a0a0]">
-              IoT Flutter app controlling RGB LEDs via Bluetooth with real-time
-              effects and ESP32 hardware.
+            <p class="text-[var(--text-secondary)]">
+              Manage personal finances with expense tracking, income management, 
+              analytics visualization, and currency conversion. The
             </p>
             <div class="flex flex-wrap gap-3 my-5 h-fit">
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >Flutter</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >IoT</span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >Dart</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Bluetooth</span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >Sqflite</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >Arduino</span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >REST API</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
-                >ESP32</span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >GetX</span
+              >
+               <span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >Dio</span
+              >
+                <span
+                class="skill-badge px-3 py-1 rounded-full text-sm"
+                >Shared Preference</span
               >
             </div>
             <a
-              href="https://github.com/Dinesh-Sowndar/flutter_esp32_rgb_led_controller"
+              href="https://gitlab.com/muhammad_rifatul_islam/expense-tracker-app"
               target="_blank"
-              class="text-[#64ffda] no-underline flex items-center gap-2 px-24 md:px-20 pt-2"
+              class="text-[var(--accent-primary)] no-underline flex items-center gap-2 px-24 md:px-20 pt-2"
               ><img
                 src="images/github.png"
                 class="transition-transform duration-300 hover:scale-110"
@@ -1153,497 +1081,390 @@
           </div>
         </div>
 
-        <div
-          class="bg-[#151932] rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 hover:shadow-lg hover:shadow-[rgba(100,255,218,0.2)] project-card scroll-scale"
+        <!-- <div
+          class="rounded-lg overflow-hidden transition-all duration-300 hover:transform hover:-translate-y-2.5 project-card scroll-scale"
         >
           <div class="h-60 overflow-hidden">
             <img
-              src="images/flutter_furniture_app_ui_challenge.jpeg"
+              src="images/d.jpeg"
               alt="Flutter Furniture App UI Challenge"
               class="w-full h-full object-cover object-bottom transition-transform duration-300 hover:scale-110"
             />
           </div>
           <div class="p-6">
-            <h3 class="text-xl mb-2 text-[#64ffda]">
-              Flutter Furniture App UI Challenge
+            <h3 class="text-xl mb-2 text-[var(--accent-primary)]">
+              2222222222222222222
             </h3>
-            <p class="text-[#a0a0a0]">
-              Elegant Flutter UI demo showcasing advanced animations,
-              transitions, and responsive design.
+            <p class="text-[var(--text-secondary)]">
+             22222222222222222222
             </p>
             <div class="flex flex-wrap gap-3 my-5">
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >Flutter</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >UI/UX</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >Animation</span
               >
               <span
-                class="bg-[#79c0ff] text-black px-3 py-1 rounded-full text-sm"
+                class="skill-badge px-3 py-1 rounded-full text-sm"
                 >App Design</span
               >
             </div>
             <a
-              href="https://github.com/Dinesh-Sowndar/flutter_furniture_app_ui_challenge"
+              href="https://github.com"
               target="_blank"
-              class="text-[#64ffda] no-underline flex items-center gap-2 px-24 md:px-20 pt-2"
+              class="text-[var(--accent-primary)] no-underline flex items-center gap-2 px-24 md:px-20 pt-2"
               ><img
                 src="images/github.png"
                 class="transition-transform duration-300 hover:scale-110"
             /></a>
           </div>
-        </div>
+        </div> -->
       </div>
 
       <div class="text-center space-y-2 scroll-fade-in">
-        <p class="text-center pt-10 text-lg font-medium">
+        <p class="text-center pt-10 text-lg font-medium text-[var(--text-primary)]">
           Explore more open-source projects on
         </p>
         <a
           href="https://gitlab.com/muhammad_rifatul_islam"
-          class="text-[#64ffda] text-xl inline-block text-center transform transition-transform duration-200 hover:scale-110"
+          class="text-[var(--accent-primary)] text-xl inline-block text-center transform transition-transform duration-200 hover:scale-110"
           target="_blank"
           ><i class="fab fa-gitlab mr-2"></i>Gitlab</a
         >
       </div>
     </section>
-
-    <!-- Skills Section -->
-     <!-- Skills Section -->
+<!-- Skills Section -->
 <section
   id="skills"
   class="py-10 px-5 md:px-10 lg:px-20 max-w-7xl mx-auto"
 >
   <h2
-    class="text-4xl mb-10 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[#64ffda] scroll-fade-in"
+    class="text-4xl mb-10 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[var(--accent-primary)] scroll-fade-in"
   >
     Skills
   </h2>
 
-  <div class="bg-[#151932] rounded-lg p-10 scroll-scale">
+  <div class="rounded-lg p-10 scroll-scale project-card">
     <div
       class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center"
     >
       <!-- Flutter -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="images/flutter-icon.jpg" class="w-20 h-20 object-contain" />
-        Flutter
+        <span class="text-[var(--text-primary)]">Flutter</span>
       </div>
 
       <!-- Dart -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/dart.png" class="w-20 h-20 object-contain" />
-        Dart
+        <span class="text-[var(--text-primary)]">Dart</span>
       </div>
 
       <!-- Firebase -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/firebase.png" class="w-20 h-20 object-contain" />
-        Firebase
+        <span class="text-[var(--text-primary)]">Firebase</span>
       </div>
 
       <!-- GitLab -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/gitlab-logo.png" class="w-20 h-20 object-contain" />
-        GitLab
+        <span class="text-[var(--text-primary)]">GitLab</span>
       </div>
 
-         <!-- Git hub -->
+      <!-- GitHub -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/githublogo.png" class="w-20 h-20 object-contain" />
-        Github
+        <span class="text-[var(--text-primary)]">GitHub</span>
       </div>
 
       <!-- REST API -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="images/rest-api.png" class="w-20 h-20 object-contain" />
-        REST API
+        <span class="text-[var(--text-primary)]">REST API</span>
       </div>
 
-      <!-- Getx -->
+      <!-- GetX -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/getX.png" class="w-20 h-20 object-contain" />
-        GetX
+        <span class="text-[var(--text-primary)]">GetX</span>
       </div>
 
-
-
-       <!-- BLoc -->
+      <!-- BLOC -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/bloc.png" class="w-20 h-20 object-contain" />
-        BLOC
+        <span class="text-[var(--text-primary)]">BLOC</span>
       </div>
 
-       <!-- BLoc -->
+      <!-- Google Map -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/google_map.png" class="w-20 h-20 object-contain" />
-        Google Map
+        <span class="text-[var(--text-primary)]">Google Map</span>
       </div>
 
       <!-- Git -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="images/git-icon.jpg" class="w-20 h-20 object-contain" />
-        Git
+        <span class="text-[var(--text-primary)]">Git</span>
       </div>
-       <!-- figma -->
+      
+      <!-- Figma -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/figma.png" class="w-20 h-20 object-contain" />
-        Figma
+        <span class="text-[var(--text-primary)]">Figma</span>
       </div>
       
-      <!--  Android studio -->
+      <!-- Android Studio -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/android.png" class="w-20 h-20 object-contain" />
-        Android studio
+        <span class="text-[var(--text-primary)]">Android Studio</span>
       </div>
       
-      <!-- vs -->
+      <!-- VS Code -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/visual_studio.png" class="w-20 h-20 object-contain" />
-        VS Code
+        <span class="text-[var(--text-primary)]">VS Code</span>
       </div>
 
-        <!--  Fast API -->
+      <!-- Fast API -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/logo-teal.png" class="w-20 h-20 object-contain" />
-        Fast API
+        <span class="text-[var(--text-primary)]">Fast API</span>
       </div>
 
-         <!-- Python -->
+      <!-- Python -->
       <div class="skill-item flex flex-col items-center gap-4 p-5 hover:-translate-y-1.5 transition">
         <img src="icons/python.png" class="w-20 h-20 object-contain" />
-       python
+        <span class="text-[var(--text-primary)]">Python</span>
       </div>
     </div>
   </div>
 </section>
 
-    <!-- <section id="skills" class="py-10 px-5 md:px-10 lg:px-20 max-w-7xl mx-auto">
-      <h2
-        class="text-4xl mb-8 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[#64ffda] scroll-fade-in"
-      >
-        Skills
-      </h2>
-      <div class="space-y-8 text-center">
-        <div class="bg-[#151932] rounded-lg p-10 scroll-scale">
-          <h3 class="text-2xl mb-4 text-[#64ffda]">📱 Mobile & Frontend</h3>
-          <div
-            class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-0 md:gap-5 mt-6"
-          >
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 text-lg skill-item"
-            >
-              <img
-                src="images/flutter-icon.jpg"
-                class="w-20 h-20 object-contain"
-              />Flutter
-            </div>
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 skill-item"
-            >
-              <img
-                src="icons/dart.png"
-                class="w-20 h-20 object-contain"
-              />Dart
-            </div>
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 skill-item"
-            >
-              <img
-                src="icons/firebase.png"
-                class="w-20 h-20 object-contain"
-              />Firebase
-            </div>
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 skill-item"
-            >
-              <img
-                src="icons/gitlab-logo.png"
-                class="w-20 h-20 object-contain"
-              />GitLab
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-[#151932] rounded-lg p-10 scroll-scale">
-          <h3 class="text-2xl mb-4 text-[#64ffda]">⚙️ Backend & APIs</h3>
-          <div
-            class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-5 mt-6"
-          >
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 text-lg skill-item"
-            >
-              <img
-                src="images/firebase-icon.png"
-                class="w-20 h-20 object-contain"
-              />Firebse
-            </div>
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 skill-item"
-            >
-              <img
-                src="images/rest-api.png"
-                class="w-20 h-20 object-contain"
-              />REST Api
-            </div>
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 skill-item"
-            >
-              <img
-                src="images/graphql-icon.png"
-                class="w-20 h-20 object-contain"
-              />Graphql
-            </div>
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 skill-item"
-            >
-              <img
-                src="images/n8n-icon.png"
-                class="w-20 h-20 object-contain"
-              />N8N
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-[#151932] rounded-lg p-10 scroll-scale">
-          <h3 class="text-2xl mb-4 text-[#64ffda]">🧠 Tools</h3>
-          <div
-            class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-5 mt-6"
-          >
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 text-lg skill-item"
-            >
-              <img
-                src="images/git-icon.jpg"
-                class="w-20 h-20 object-contain"
-              />Git
-            </div>
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 skill-item"
-            >
-              <img
-                src="images/codemagic.png"
-                class="w-20 h-20 object-contain"
-              />Codemagic
-            </div>
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 skill-item"
-            >
-              <img
-                src="images/livekit-icon.png"
-                class="w-20 h-20 object-contain"
-              />LiveKit
-            </div>
-            <div
-              class="flex flex-col items-center gap-5 p-5 transition-transform duration-300 hover:-translate-y-1.5 skill-item"
-            >
-              <img
-                src="images/arduino-icon.png"
-                class="w-20 h-20 object-contain rounded-full"
-              />Arduino/ESP32
-            </div>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
-    <!-- Contact Section -->
-    <section
-      id="contact"
-      class="py-10 px-5 md:px-10 lg:px-20 max-w-7xl mx-auto"
+   <!-- Contact Section -->
+<section
+  id="contact"
+  class="py-10 px-5 md:px-10 lg:px-20 max-w-7xl mx-auto"
+>
+  <h2
+    class="text-4xl relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[var(--accent-primary)] scroll-fade-in"
+  >
+    Contact
+  </h2>
+  <div
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 overflow-hidden scroll-fade-in"
+  >
+    <!-- Call -->
+    <a
+      href="tel:+8801683979418"
+      class="rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 group contact-item"
     >
-      <h2
-        class="text-4xl relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-12 after:h-0.5 after:bg-[#64ffda] scroll-fade-in"
-      >
-        Contact
-      </h2>
       <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 overflow-hidden scroll-fade-in"
+        class="w-12 h-12 rounded-full flex items-center justify-center text-[var(--accent-primary)] text-xl group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-primary)] transition-colors duration-300"
+        style="background: var(--bg-tertiary);"
       >
-        <!-- Call -->
-        <a
-          href="tel:+8801683979418"
-          class="bg-[#151932] rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 hover:bg-[#1e2140] group contact-item"
-        >
-          <div
-            class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#64ffda] text-xl group-hover:bg-[#64ffda] group-hover:text-[#151932] transition-colors duration-300"
-          >
-            <i class="fas fa-phone"></i>
-          </div>
-          <div class="w-4/5">
-            <h4 class="text-[#64ffda] mb-1">Call</h4>
-            <p class="text-[#a0a0a0] group-hover:text-[#64ffda]">
-              01683979418
-            </p>
-          </div>
-        </a>
-        <!-- Email -->
-        <a
-          href="mailto:  muhammadrifat707@gmail.com"
-          class="bg-[#151932] rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 hover:bg-[#1e2140] group contact-item"
-        >
-          <div
-            class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#64ffda] text-xl group-hover:bg-[#64ffda] group-hover:text-[#151932] transition-colors duration-300"
-          >
-            <i class="fas fa-envelope"></i>
-          </div>
-          <div class="w-4/5">
-            <h4 class="text-[#64ffda] mb-1">Email</h4>
-            <p class="text-[#a0a0a0] group-hover:text-[#64ffda]">
-              muhammadrifat707@gmail.com
-            </p>
-          </div>
-        </a>
-        <!-- WhatsApp -->
-        <a
-          href="https://wa.me/+8801683979418"
-          target="_blank"
-          class="bg-[#151932] rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 hover:bg-[#1e2140] group contact-item"
-        >
-          <div
-            class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#64ffda] text-xl group-hover:bg-[#64ffda] group-hover:text-[#151932] transition-colors duration-300"
-          >
-            <i class="fab fa-whatsapp"></i>
-          </div>
-          <div class="w-4/5">
-            <h4 class="text-[#64ffda] mb-1">WhatsApp</h4>
-            <p class="text-[#a0a0a0] group-hover:text-[#64ffda]">
-              +8801683979418
-            </p>
-          </div>
-        </a>
-        <!-- LinkedIn -->
-        <a
-          href="https://www.linkedin.com/in/muhammadrifatulislam"
-          target="_blank"
-          class="bg-[#151932] rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 hover:bg-[#1e2140] overflow-hidden group contact-item"
-        >
-          <div
-            class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#64ffda] text-xl group-hover:bg-[#64ffda] group-hover:text-[#151932] transition-colors duration-300"
-          >
-            <i class="fab fa-linkedin"></i>
-          </div>
-          <div class="w-4/5">
-            <h4 class="text-[#64ffda] mb-1">LinkedIn</h4>
-            <p class="text-[#a0a0a0] group-hover:text-[#64ffda]">
-              linkedin.com/in/muhammadrifatulislam
-            </p>
-          </div>
-        </a>
-        <!-- Gitlab -->
-        <a
-          href="https://gitlab.com/muhammad_rifatul_islam"
-          target="_blank"
-          class="bg-[#151932] rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 hover:bg-[#1e2140] group contact-item"
-        >
-          <div
-            class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#64ffda] text-xl group-hover:bg-[#64ffda] group-hover:text-[#151932] transition-colors duration-300"
-          >
-            <i class="fab fa-gitlab"></i>
-          </div>
-          <div class="w-4/5">
-            <h4 class="text-[#64ffda] mb-1">GitHub</h4>
-            <p class="text-[#a0a0a0] group-hover:text-[#64ffda]">
-              user name: muhammad_rifatul_islam
-            </p>
-          </div>
-        </a>
-        <!-- Instagram -->
-        <a
-          href="https://instagram.com"
-          target="_blank"
-          class="bg-[#151932] rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 hover:bg-[#1e2140] group contact-item"
-        >
-          <div
-            class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#64ffda] text-xl group-hover:bg-[#64ffda] group-hover:text-[#151932] transition-colors duration-300"
-          >
-            <i class="fab fa-instagram"></i>
-          </div>
-          <div class="w-4/5">
-            <h4 class="text-[#64ffda] mb-1">Instagram</h4>
-            <p class="text-[#a0a0a0] group-hover:text-[#64ffda]">
-              instagram.com
-            </p>
-          </div>
-        </a>
+        <i class="fas fa-phone"></i>
       </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-[#151932] py-8 px-5 md:px-10 lg:px-20 text-center">
+      <div class="w-4/5">
+        <h4 class="text-[var(--accent-primary)] mb-1">Call</h4>
+        <p class="text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)]">
+          01683979418
+        </p>
+      </div>
+    </a>
+    <!-- Email -->
+    <a
+      href="mailto:muhammadrifat707@gmail.com"
+      class="rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 group contact-item"
+    >
+      <div
+        class="w-12 h-12 rounded-full flex items-center justify-center text-[var(--accent-primary)] text-xl group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-primary)] transition-colors duration-300"
+        style="background: var(--bg-tertiary);"
+      >
+        <i class="fas fa-envelope"></i>
+      </div>
+      <div class="w-4/5">
+        <h4 class="text-[var(--accent-primary)] mb-1">Email</h4>
+        <p class="text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)]">
+          muhammadrifat707@gmail.com
+        </p>
+      </div>
+    </a>
+    <!-- WhatsApp -->
+    <a
+      href="https://wa.me/+8801683979418"
+      target="_blank"
+      class="rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 group contact-item"
+    >
+      <div
+        class="w-12 h-12 rounded-full flex items-center justify-center text-[var(--accent-primary)] text-xl group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-primary)] transition-colors duration-300"
+        style="background: var(--bg-tertiary);"
+      >
+        <i class="fab fa-whatsapp"></i>
+      </div>
+      <div class="w-4/5">
+        <h4 class="text-[var(--accent-primary)] mb-1">WhatsApp</h4>
+        <p class="text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)]">
+          +8801683979418
+        </p>
+      </div>
+    </a>
+    <!-- LinkedIn -->
+    <a
+      href="https://www.linkedin.com/in/muhammadrifatulislam"
+      target="_blank"
+      class="rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 group contact-item"
+    >
+      <div
+        class="w-12 h-12 rounded-full flex items-center justify-center text-[var(--accent-primary)] text-xl group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-primary)] transition-colors duration-300"
+        style="background: var(--bg-tertiary);"
+      >
+        <i class="fab fa-linkedin"></i>
+      </div>
+      <div class="w-4/5">
+        <h4 class="text-[var(--accent-primary)] mb-1">LinkedIn</h4>
+        <p class="text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)]">
+          linkedin.com/in/muhammadrifatulislam
+        </p>
+      </div>
+    </a>
+    <!-- Gitlab -->
+    <a
+      href="https://gitlab.com/muhammad_rifatul_islam"
+      target="_blank"
+      class="rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 group contact-item"
+    >
+      <div
+        class="w-12 h-12 rounded-full flex items-center justify-center text-[var(--accent-primary)] text-xl group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-primary)] transition-colors duration-300"
+        style="background: var(--bg-tertiary);"
+      >
+        <i class="fab fa-gitlab"></i>
+      </div>
+      <div class="w-4/5">
+        <h4 class="text-[var(--accent-primary)] mb-1">GitLab</h4>
+        <p class="text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)]">
+          user name: muhammad_rifatul_islam
+        </p>
+      </div>
+    </a>
+    <!-- Instagram -->
+    <a
+      href="https://instagram.com"
+      target="_blank"
+      class="rounded-lg p-6 flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1.5 group contact-item"
+    >
+      <div
+        class="w-12 h-12 rounded-full flex items-center justify-center text-[var(--accent-primary)] text-xl group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-primary)] transition-colors duration-300"
+        style="background: var(--bg-tertiary);"
+      >
+        <i class="fab fa-instagram"></i>
+      </div>
+      <div class="w-4/5">
+        <h4 class="text-[var(--accent-primary)] mb-1">Instagram</h4>
+        <p class="text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)]">
+          instagram.com
+        </p>
+      </div>
+    </a>
+  </div>
+</section>
+        <!-- Footer -->
+    <footer class="py-8 px-5 md:px-10 lg:px-20 text-center">
       <div class="flex justify-center gap-4 mb-4 fa-lg">
         <a
           href="https://gitlab.com/muhammad_rifatul_islam"
-          class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#e6e6e6] no-underline transition-all duration-300 hover:bg-[#64ffda] hover:text-[#0a0e27] hover:-translate-y-1.5"
+          class="social-icon w-12 h-12 rounded-full flex items-center justify-center no-underline transition-all duration-300 hover:-translate-y-1.5"
           target="_blank"
           ><i class="fab fa-gitlab"></i
         ></a>
         <a
           href="https://www.linkedin.com/in/muhammadrifatulislam"
-          class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#e6e6e6] no-underline transition-all duration-300 hover:bg-[#64ffda] hover:text-[#0a0e27] hover:-translate-y-1.5"
+          class="social-icon w-12 h-12 rounded-full flex items-center justify-center no-underline transition-all duration-300 hover:-translate-y-1.5"
           target="_blank"
           ><i class="fab fa-linkedin"></i
         ></a>
         <a
           href="https://instagram.com"
-          class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#e6e6e6] no-underline transition-all duration-300 hover:bg-[#64ffda] hover:text-[#0a0e27] hover:-translate-y-1.5"
+          class="social-icon w-12 h-12 rounded-full flex items-center justify-center no-underline transition-all duration-300 hover:-translate-y-1.5"
           target="_blank"
           ><i class="fab fa-instagram"></i
         ></a>
         <a
           href="https://wa.me/01683979418"
-          class="w-12 h-12 bg-[#1e2140] rounded-full flex items-center justify-center text-[#e6e6e6] no-underline transition-all duration-300 hover:bg-[#64ffda] hover:text-[#0a0e27] hover:-translate-y-1.5"
+          class="social-icon w-12 h-12 rounded-full flex items-center justify-center no-underline transition-all duration-300 hover:-translate-y-1.5"
           target="_blank"
           ><i class="fab fa-whatsapp"></i
         ></a>
       </div>
-      <p>Learning, Living, and Leveling Up.</p>
-    
-       <p>&copy; 2026 Muhammad Rifatul Islam. All rights reserved.</p>
+      <p class="text-[var(--text-primary)]">Learning, Living, and Leveling Up.</p>
+      <p class="text-[var(--text-secondary)]">&copy; 2026 Muhammad Rifatul Islam. All rights reserved.</p>
     </footer>
 
     <!-- Scroll to Top Button -->
     <a
       href="#home"
       id="scrollTop"
-      class="fixed bottom-5 right-5 w-12 h-12 bg-[#64ffda] rounded-full flex items-center justify-center text-[#0a0e27] no-underline opacity-0 invisible transition-all duration-300 z-30 hover:bg-[#f06292] hover:-translate-y-1.5"
+      class="fixed bottom-5 right-5 w-12 h-12 rounded-full flex items-center justify-center no-underline opacity-0 invisible transition-all duration-300 z-30 hover:-translate-y-1.5"
+      style="background: var(--accent-primary); color: var(--bg-primary);"
       ><i class="fas fa-arrow-up"></i>
     </a>
 
-    <script type="module">
-      // Import the functions you need from the SDKs you need
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
-      import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-analytics.js";
-      // TODO: Add SDKs for Firebase products that you want to use
-      // https://firebase.google.com/docs/web/setup#available-libraries
-
-      // Your web app's Firebase configuration
-      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-      const firebaseConfig = {
-        apiKey: "AIzaSyCyiPDRQRu8rJMqlpJvLBxHn7Ie78SBX8k",
-        authDomain: "dinesh-sowndar-portfolio.firebaseapp.com",
-        projectId: "dinesh-sowndar-portfolio",
-        storageBucket: "dinesh-sowndar-portfolio.firebasestorage.app",
-        messagingSenderId: "202871303333",
-        appId: "1:202871303333:web:3a547e2e7665a50fc0714c",
-        measurementId: "G-JP2HWSWXXJ",
-      };
-
-      // Initialize Firebase
-      const app = initializeApp(firebaseConfig);
-      const analytics = getAnalytics(app);
-    </script>
-
     <script>
-      /* ===== Pure JS Scroll Animations + UI behaviors (self-contained) ===== */
-
-      /* ---- Inject required CSS (no external edits needed) ---- */
+      /* ===== Theme Toggle Functionality ===== */
+      const themeToggle = document.getElementById('themeToggle');
+      const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+      const html = document.documentElement;
+      
+      // Check for saved theme preference or default to dark
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      html.setAttribute('data-theme', savedTheme);
+      
+      // Update icon based on current theme
+      function updateThemeIcon() {
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        if (themeToggle) {
+          themeToggle.querySelector('i.fa-moon').style.display = isDark ? 'block' : 'none';
+          themeToggle.querySelector('i.fa-sun').style.display = isDark ? 'none' : 'block';
+        }
+      }
+      
+      // Toggle theme function
+      function toggleTheme() {
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon();
+        
+        // Dispatch custom event for any other components that need to know about theme change
+        document.dispatchEvent(new CustomEvent('themeChange', { detail: newTheme }));
+      }
+      
+      // Event listeners
+      if (themeToggle) {
+        themeToggle.addEventListener('click', toggleTheme);
+      }
+      
+      if (mobileThemeToggle) {
+        mobileThemeToggle.addEventListener('click', () => {
+          toggleTheme();
+          // Close mobile menu after theme toggle
+          closeMenu();
+        });
+      }
+      
+      // Initialize icon
+      updateThemeIcon();
+      
+      /* ===== Existing JavaScript code (unchanged, just wrapped) ===== */
       (function injectAnimationCSS() {
         const css = `
     /* Scroll animation CSS injected by script */
@@ -1772,10 +1593,7 @@
             top: `${Math.random() * 100}%`,
             animationDelay: `${Math.random() * 10}s`,
             position: "absolute",
-            background:
-              getComputedStyle(document.documentElement).getPropertyValue(
-                "--accent-primary"
-              ) || "#64ffda",
+            background: "var(--accent-primary)",
             borderRadius: "50%",
             opacity: "0.25",
             pointerEvents: "none",
@@ -1789,10 +1607,8 @@
         if (!header) return;
         if (window.scrollY > 100) {
           header.style.padding = "0.5rem 5%";
-          header.style.backgroundColor = "rgba(10,14,39,0.95)";
         } else {
           header.style.padding = "1rem 5%";
-          header.style.backgroundColor = "rgba(10,14,39,0.9)";
         }
         if (scrollTopBtn) {
           if (window.scrollY > 400) {
@@ -1926,8 +1742,6 @@
           item.style.transitionDelay = `${index * 0.1}s`;
         });
       });
-
-      /* ===== End of Script ===== */
     </script>
   </body>
 </html>
